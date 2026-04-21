@@ -1,0 +1,123 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {
+          "download": true
+        }
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6e12b728-6e5c-4800-8d00-100636e7f0dd",
+      "name": "Telegram Trigger",
+      "webhookId": "bcd7a490-d59a-4863-a796-5e8cf955b8d8",
+      "credentials": {
+        "telegramApi": {
+          "id": "0knOXN9aWF6EeSLu",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Telegram Trigger').item.json.message.caption || 'anh_khong_ten' }}.jpg",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1RAhhGSelivHsLfg-x4_Mcp78iRlwU7gS",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "f8100f7a-adf7-449b-9acc-5c63d2704d68",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "6TH0vxoPq1yLxrjJ",
+          "name": "Google Drive account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Hệ thống đã xử lý xong yêu cầu: *{{ $('Telegram Trigger').item.json.message.caption || 'Ảnh không có chú thích' }}*. Xem kết quả tại đây: {{ $json.webViewLink }}",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "bac2fba6-b06a-411e-aad5-2cacaa4eeb97",
+      "name": "Send a text message",
+      "webhookId": "2b49d98c-5b11-4994-a64b-bb4a6bf30bb8",
+      "credentials": {
+        "telegramApi": {
+          "id": "0knOXN9aWF6EeSLu",
+          "name": "Telegram account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f02f0479-2600-4add-b7f9-d40880283e77",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "83fc93a2f410aac52176b0d414e07e7de641df01bd40029976674ffffd4a8276"
+  },
+  "id": "Rl8yDdN4YslQCpmO",
+  "tags": []
+}
